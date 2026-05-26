@@ -19,14 +19,14 @@ const TopBar = ({ activePage }) => {
       borderBottom: '1px solid #e2e8f0',
       display: 'flex', alignItems: 'center',
       justifyContent: 'space-between',
-      padding: '0 2rem', position: 'sticky',
-      top: 0, zIndex: 50
+      padding: '0 1.5rem 0 4rem',
+      position: 'sticky', top: 0, zIndex: 50
     }}>
       <div>
         <h1 style={{ fontSize: 18, fontWeight: 600, color: '#1a1a2e' }}>
           {pageTitles[activePage]}
         </h1>
-        <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 1 }}>{today}</p>
+        <p style={{ fontSize: 12, color: '#94a3b8', marginTop: 1 }} className="topbar-date">{today}</p>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -40,6 +40,12 @@ const TopBar = ({ activePage }) => {
           M
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .topbar-date { display: none; }
+        }
+      `}</style>
     </div>
   );
 };

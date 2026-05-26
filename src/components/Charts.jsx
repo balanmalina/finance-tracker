@@ -7,12 +7,8 @@ import {
 const COLORS = ['#1D9E75', '#E24B4A', '#EF9F27', '#378ADD', '#9F7AEA', '#888780'];
 
 const categoryLabels = {
-  food: 'Mâncare',
-  transport: 'Transport',
-  salary: 'Salariu',
-  entertainment: 'Divertisment',
-  health: 'Sănătate',
-  other: 'Altele'
+  food: 'Mâncare', transport: 'Transport', salary: 'Salariu',
+  entertainment: 'Divertisment', health: 'Sănătate', other: 'Altele'
 };
 
 const Charts = () => {
@@ -39,8 +35,7 @@ const Charts = () => {
     }, []);
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: '1rem' }}>
-
+    <div className="charts-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: '1rem' }}>
       <div style={{ background: 'white', borderRadius: 12, border: '0.5px solid #e5e7eb', padding: '1.25rem' }}>
         <h2 style={{ fontSize: 14, fontWeight: 500, color: '#6b7280', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
           Prezentare Lunară
@@ -73,6 +68,11 @@ const Charts = () => {
         </ResponsiveContainer>
       </div>
 
+      <style>{`
+        @media (max-width: 768px) {
+          .charts-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
     </div>
   );
 };

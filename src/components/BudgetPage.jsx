@@ -34,9 +34,9 @@ const BudgetPage = () => {
 
           return (
             <div key={b.category} style={{ marginBottom: 24 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 8 }}>
                 <span style={{ fontSize: 14, fontWeight: 500, color: '#1a1a2e' }}>{b.label}</span>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   {editing === i ? (
                     <input
                       type="number"

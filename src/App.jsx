@@ -23,13 +23,20 @@ function App() {
     <FinanceProvider>
       <div style={{ display: 'flex', minHeight: '100vh', background: '#F0F2F5' }}>
         <Sidebar activePage={activePage} setActivePage={setActivePage} />
-        <div style={{ marginLeft: 240, flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <div className="main-content" style={{ marginLeft: 240, flex: 1, display: 'flex', flexDirection: 'column' }}>
           <TopBar activePage={activePage} />
-          <main style={{ padding: '2rem', flex: 1 }}>
+          <main className="main-padding" style={{ padding: '2rem', flex: 1 }}>
             {pages[activePage]}
           </main>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .main-content { margin-left: 0 !important; }
+          .main-padding { padding: 1rem !important; padding-top: 5rem !important; }
+        }
+      `}</style>
     </FinanceProvider>
   );
 }
